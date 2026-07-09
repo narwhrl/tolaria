@@ -58,6 +58,12 @@ The frontmatter parser (Rust: `vault/mod.rs`, TS: `utils/frontmatter.ts`) must f
 
 All data lives in markdown files with YAML frontmatter. There is no database — the filesystem is the source of truth.
 
+### Cloudflare Web Vault Store
+
+The experimental Cloudflare target keeps the Markdown document model but replaces local filesystem persistence with D1 rows. Each row stores an Access-scoped `owner_id`, a logical `vault_path`, a note `path`, raw Markdown `content`, and created/modified timestamps. The Pages Function validates Cloudflare Access JWTs when Access environment variables are configured, then parses the caller's rows into the same `VaultEntry` contract used by the browser mock Tauri bridge.
+
+This is a target-specific storage boundary, not a change to the desktop invariant: Tauri builds still treat the filesystem as the source of truth. Cloudflare builds treat D1 as the hosted source of truth because Workers cannot read or watch a user's local vault folder.
+
 ### Rich-Editor Markdown Serialization
 
 `src/utils/richEditorMarkdown.ts` is the canonical owner for turning a BlockNote document back into vault Markdown. It restores Tolaria's durable Markdown syntax for wikilinks, math, highlights, attachments, Mermaid, tldraw, and sandboxed HTML blocks before the save path writes bytes to disk. Hot save paths should pass an already-read block snapshot when they have one; a debounced rich-editor flush should not ask BlockNote for `editor.document` twice.

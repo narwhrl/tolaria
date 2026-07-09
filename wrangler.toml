@@ -1,0 +1,13 @@
+name = "tolaria-web"
+compatibility_date = "2026-07-09"
+pages_build_output_dir = "dist"
+
+# Set these in Cloudflare Pages/Workers environment variables for production:
+# CLOUDFLARE_ACCESS_TEAM_DOMAIN = "https://<team>.cloudflareaccess.com"
+# CLOUDFLARE_ACCESS_AUD = "<Access application AUD tag>"
+
+[[d1_databases]]
+binding = "TOLARIA_DB"
+database_name = "tolaria-web"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

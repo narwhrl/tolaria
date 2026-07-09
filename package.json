@@ -7,6 +7,11 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "cloudflare:build": "pnpm cloudflare:typecheck && pnpm build",
+    "cloudflare:deploy": "pnpm cloudflare:build && pnpm dlx wrangler@4.107.1 pages deploy dist",
+    "cloudflare:preview": "pnpm cloudflare:build && pnpm dlx wrangler@4.107.1 pages dev dist",
+    "cloudflare:test": "vitest run --config vitest.cloudflare.config.ts",
+    "cloudflare:typecheck": "tsc -p tsconfig.cloudflare.json",
     "agent-docs": "node scripts/build-agent-docs.mjs",
     "bundle-mcp": "node scripts/bundle-mcp-server.mjs",
     "docs:dev": "vitepress dev site --host 127.0.0.1",

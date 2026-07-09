@@ -141,6 +141,7 @@ Editor responsiveness is also protected by a synthetic browser benchmark. `pnpm 
 | Layer | Technology | Version |
 |-------|-----------|---------|
 | Desktop shell | Tauri v2 | 2.10.0 |
+| Web target | Cloudflare Pages Functions + D1 | experimental |
 | Frontend | React + TypeScript | React 19, TS 5.9 |
 | Editor | BlockNote | 0.46.2 |
 | Editor render extensions | @tiptap/pm | ProseMirror decorations for rich-editor node presentation |
@@ -163,6 +164,14 @@ Editor responsiveness is also protected by a synthetic browser benchmark. `pnpm 
 | MCP | @modelcontextprotocol/sdk | 1.0 |
 | Tests | Vitest (unit), Playwright (E2E/smoke), cargo test (Rust) | - |
 | Package manager | pnpm | - |
+
+## Cloudflare Web Target
+
+Tolaria has an experimental browser-hosted target for Cloudflare Pages/Workers. It keeps the Vite/React renderer and uses the existing non-Tauri `mockInvoke()` bridge to call `/api/vault/*` HTTP endpoints. Those endpoints are implemented as Pages Functions under `functions/api/vault/` and persist Markdown content in Cloudflare D1.
+
+This target changes the source-of-truth boundary for hosted web deployments: D1 owns persisted Markdown note content instead of a local vault directory. When Cloudflare Access variables are configured, the Pages Function validates the Access JWT and scopes D1 rows by the Access subject before executing vault operations. The API still returns the same `VaultEntry` shape as the desktop/browser bridge so the renderer can share note-list, editor, search, and save flows.
+
+The Cloudflare target is intentionally not a replacement for desktop OS capabilities. Local Git, native filesystem watching, OS file dialogs, Tauri windows, MCP registration, and CLI agent subprocesses remain desktop-only until separate web-safe product decisions exist. See [ADR-0157](./adr/0157-cloudflare-pages-workers-webapp.md) and [CLOUDFLARE-WEBAPP.md](./CLOUDFLARE-WEBAPP.md).
 
 ## System Overview
 
